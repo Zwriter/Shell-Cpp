@@ -1,6 +1,5 @@
 #include <iostream>
 #include <string>
-#include <format>
 
 std::string input;
 
@@ -12,10 +11,10 @@ int main() {
   //Start of program
   std::cout << "$ ";
 
-  std::cin >> input;
+  std::getline(std::cin, input);
 
   if(!input.empty()){
-    std::cout << input << ": command not found";
+    std::cout << input << ": command not found" << std::endl;
   }
 
 }
