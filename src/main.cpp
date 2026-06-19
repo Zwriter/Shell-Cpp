@@ -15,7 +15,7 @@ int main() {
   std::cin >> input;
 
   if(!input.empty()){
-    std::cout << "command not found";
+    std::cout << input << ": command not found";
   }
 
 }
