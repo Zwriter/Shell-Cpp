@@ -1,17 +1,27 @@
 #include <iostream>
 #include <string>
+#include <vector>
+#include <sstream>
 
-std::string read_command(){
-  std::string console_input;
+std::vector<std::string> tokenize(const std::string& input){
+  std::vector<std::string> tokens;
+  std::istringstream iss(input);
+  std::string token;
 
-  std::cout << "$ ";
-  std::getline(std::cin, console_input);
+  while(iss >> token){
+    tokens.push_back(token);
+  }
 
-  return console_input;
+  return tokens;
 }
 
-void execute_command(std::string input){
-  std::cout << input << ": command not found" << std::endl;
+void run_echo(std::vector<std::string> args){
+  // if(args.empty()) return;
+
+  for(std::string arg : args){
+    std::cout << arg << ' ';
+  }
+  std::cout << std::endl;
 }
 
 int main() {
@@ -19,11 +29,19 @@ int main() {
   std::cout << std::unitbuf;
   std::cerr << std::unitbuf;
 
-  //Start of program
-
   while(true){
-    std::string input = read_command();
-    if(input == "exit") break;
-    execute_command(input);
+    std::string input;
+    std::cout << "$ ";
+    std::getline(std::cin, input);
+
+    auto tokens = tokenize(input);
+    if(tokens.empty()) continue;
+
+    const std::string& command = tokens[0];
+    std::vector<std::string> args(tokens.begin() + 1, tokens.end());
+
+    if(command == "exit") break;
+    else if(command == "echo") run_echo(args);
+    else std::cout << command << ": command not found" << std::endl;
   }
 }
