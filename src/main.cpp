@@ -1,51 +1,9 @@
 #include <iostream>
 #include <string>
 #include <vector>
-#include <sstream>
 
-#include <functional>
-#include <unordered_map>
-
-std::vector<std::string> tokenize(const std::string& input){
-  std::vector<std::string> tokens;
-  std::istringstream iss(input);
-  std::string token;
-
-  while(iss >> token){
-    tokens.push_back(token);
-  }
-
-  return tokens;
-}
-
-void run_echo(std::vector<std::string> args);
-void run_type(std::vector<std::string> args);
-
-std::unordered_map<std::string, std::function<void(std::vector<std::string>)>> builtins = {
-  {"echo", run_echo},
-  {"type", run_type},
-};
-
-void run_echo(std::vector<std::string> args){
-  if(args.empty()) return;
-
-  for(std::string arg : args){
-    std::cout << arg << ' ';
-  }
-  std::cout << std::endl;
-}
-
-void run_type(std::vector<std::string> args){
-  if(args.empty()) return;
-
-  auto command = args[0];
-
-  if (command == "exit" || builtins.find(command) != builtins.end()) {
-    std::cout << command << " is a shell builtin" << std::endl;
-  } else {
-    std::cout << command << ": not found" << std::endl;
-  }
-}
+#include "tokenizer.h"
+#include "builtins.h"
 
 int main() {
   std::cout << std::unitbuf;
