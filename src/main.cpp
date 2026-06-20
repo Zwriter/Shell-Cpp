@@ -25,8 +25,8 @@ int main() {
     auto it = builtins.find(command);
     if (it != builtins.end()) {
       it->second(args);
-    } else {
-      std::cout << command << ": command not found" << std::endl;
+    }else {
+      run_external_command(args);
     }
   }
 }
