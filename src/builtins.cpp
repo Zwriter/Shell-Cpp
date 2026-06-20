@@ -38,11 +38,17 @@ void run_pwd(std::vector<std::string> args){
 }
 
 void run_cd(std::vector<std::string> args){
-    if(args.empty()) return;
-    if(std::filesystem::exists(args[0])){
-        std::filesystem::current_path(args[0]);
-    }else {
+    if (args.empty()) return;
+
+    std::error_code ec;
+    if (!std::filesystem::is_directory(args[0], ec) || ec) {
         std::cout << "cd: " << args[0] << ": No such file or directory" << std::endl;
+        return;
+    }
+
+    std::filesystem::current_path(args[0], ec);
+    if (ec) {
+        std::cout << "cd: " << args[0] << ": " << ec.message() << std::endl;
     }
 }
 
