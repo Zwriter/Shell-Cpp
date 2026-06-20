@@ -33,6 +33,10 @@ void run_type(std::vector<std::string> args){
     std::cout << command << ": not found" << std::endl;
 }
 
+void run_pwd(std::vector<std::string> args){
+    std::cout << std::filesystem::current_path().string() << std::endl;
+}
+
 void run_external_command(std::vector<std::string> args){
     if(args.empty()) return;
     auto command = args[0];
@@ -57,4 +61,6 @@ void run_external_command(std::vector<std::string> args){
 std::unordered_map<std::string, BuiltinFn> builtins = {
     {"echo", run_echo},
     {"type", run_type},
+    {"pwd", run_pwd},
+    //{"cd", run_cd},
 };
