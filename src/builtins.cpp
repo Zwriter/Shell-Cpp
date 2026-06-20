@@ -42,7 +42,7 @@ void run_external_command(std::vector<std::string> args){
         auto dirs = split_path(path_env);
         auto found = find_executable_path(command, dirs);
         if (found) {
-            std::string command_line = found->string();
+            std::string command_line = command;
             for (size_t i = 1; i < args.size(); ++i) {
                 command_line += " " + args[i];
             }
