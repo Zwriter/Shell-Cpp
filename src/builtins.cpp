@@ -10,6 +10,10 @@ void run_echo(std::vector<std::string> args){
     }
     std::cout << std::endl;
 }
+//Doen't clear the window use ithe method 
+void run_clear(std::vector<std::string> args){
+    std::cout << "\033[2J\033[H";
+}
 
 void run_type(std::vector<std::string> args){
     if(args.empty()) return;
@@ -88,6 +92,7 @@ void run_external_command(std::vector<std::string> args){
 
 std::unordered_map<std::string, BuiltinFn> builtins = {
     {"echo", run_echo},
+    {"clear", run_clear},
     {"type", run_type},
     {"pwd", run_pwd},
     {"cd", run_cd},
