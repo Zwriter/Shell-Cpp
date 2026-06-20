@@ -40,15 +40,27 @@ void run_pwd(std::vector<std::string> args){
 void run_cd(std::vector<std::string> args){
     if (args.empty()) return;
 
+    std::string path;
+    if (args[0] == "~") {
+        const char* home = std::getenv("HOME");
+        if (home == nullptr) {
+            std::cout << "cd: HOME not set" << std::endl;
+            return;
+        }
+        path = home;
+    } else {
+        path = args[0];
+    }
+
     std::error_code ec;
-    if (!std::filesystem::is_directory(args[0], ec) || ec) {
-        std::cout << "cd: " << args[0] << ": No such file or directory" << std::endl;
+    if (!std::filesystem::is_directory(path, ec) || ec) {
+        std::cout << "cd: " << path << ": No such file or directory" << std::endl;
         return;
     }
 
-    std::filesystem::current_path(args[0], ec);
+    std::filesystem::current_path(path, ec);
     if (ec) {
-        std::cout << "cd: " << args[0] << ": " << ec.message() << std::endl;
+        std::cout << "cd: " << path << ": " << ec.message() << std::endl;
     }
 }
 
