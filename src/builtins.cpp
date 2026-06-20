@@ -37,6 +37,16 @@ void run_pwd(std::vector<std::string> args){
     std::cout << std::filesystem::current_path().string() << std::endl;
 }
 
+void run_cd(std::vector<std::string> args){
+    if(args.empty()) return;
+    if(std::filesystem::exists(args[0])){
+        std::filesystem::current_path(args[0]);
+    }else {
+        std::cout << "cd: " << args[0] << ": No such file or directory" << std::endl;
+    }
+}
+
+//Refactor to use the args not the tokens
 void run_external_command(std::vector<std::string> args){
     if(args.empty()) return;
     auto command = args[0];
@@ -62,5 +72,5 @@ std::unordered_map<std::string, BuiltinFn> builtins = {
     {"echo", run_echo},
     {"type", run_type},
     {"pwd", run_pwd},
-    //{"cd", run_cd},
+    {"cd", run_cd},
 };
