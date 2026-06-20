@@ -26,7 +26,7 @@ int main() {
     if (it != builtins.end()) {
       it->second(args);
     }else {
-      run_external_command(args);
+      run_external_command(tokens);
     }
   }
 }
